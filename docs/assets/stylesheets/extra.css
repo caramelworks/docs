@@ -1,0 +1,25 @@
+/* Light mode: near-white header (#f8f8f8), dark logo */
+[data-md-color-scheme="default"] .md-header {
+  background-color: #f8f8f8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+[data-md-color-scheme="default"] .md-header .md-header__title,
+[data-md-color-scheme="default"] .md-header .md-header__topic,
+[data-md-color-scheme="default"] .md-header .md-header__button,
+[data-md-color-scheme="default"] .md-header .md-search__input,
+[data-md-color-scheme="default"] .md-header .md-search__input::placeholder {
+  color: #1a1a1a;
+}
+[data-md-color-scheme="default"] .md-header .md-header__button:hover {
+  opacity: 0.7;
+}
+/* Swap logo to dark variant in light mode */
+[data-md-color-scheme="default"] .md-header .md-header__button.md-logo img,
+[data-md-color-scheme="default"] .md-header .md-header__button.md-logo svg {
+  content: url("../logo-light.svg");
+}
+
+/* Dark mode: pure black header, white logo (default logo.svg is white) */
+[data-md-color-scheme="slate"] .md-header {
+  background-color: #000000;
+}
