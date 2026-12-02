@@ -44,16 +44,14 @@ void register_routes(caramel::Router& router) {
 
 ## Documentation
 
-<div class="grid cards" markdown>
-
-- :material-rocket-launch: **[Getting Started](getting-started/installation.md)** — Install and create your first app
-- :material-routes: **[Core Concepts](core/routing.md)** — Routing, middleware, controllers
-- :material-database: **[Database](database/eloquent.md)** — Eloquent ORM and Query Builder
-- :material-shield-lock: **[Features](features/authentication.md)** — Auth, cache, queues, and more
-- :material-test-tube: **[Testing](testing/testing.md)** — Write and run tests
-- :material-package-variant: **[Packages](packages/packages.md)** — First-party packages
-
-</div>
+| Section | Description |
+|---------|-------------|
+| **[Getting Started](getting-started/installation.md)** | Install and create your first app |
+| **[Core Concepts](core/routing.md)** | Routing, middleware, controllers |
+| **[Database](database/eloquent.md)** | Eloquent ORM and Query Builder |
+| **[Features](features/authentication.md)** | Auth, cache, queues, and more |
+| **[Testing](testing/testing.md)** | Write and run tests |
+| **[Packages](packages/packages.md)** | First-party packages |
 
 ## Requirements
 
