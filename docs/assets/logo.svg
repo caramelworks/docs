@@ -1,103 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 52" width="512" height="532">
   <defs>
-    <!-- Caramel glass gradient -->
-    <linearGradient id="caramelGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFD180;stop-opacity:1" />
-      <stop offset="30%" style="stop-color:#FF9800;stop-opacity:1" />
-      <stop offset="60%" style="stop-color:#E65100;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#BF360C;stop-opacity:1" />
+    <!-- Caramel chocolate face gradients (3 tones for isometric depth) -->
+
+    <!-- Left faces: deep caramel -->
+    <linearGradient id="cL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B8691A"/>
+      <stop offset="100%" stop-color="#8B4513"/>
     </linearGradient>
 
-    <!-- Glass highlight -->
-    <linearGradient id="glassShine" x1="0%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.6" />
-      <stop offset="40%" style="stop-color:#FFFFFF;stop-opacity:0.15" />
-      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+    <!-- Right faces: warm caramel -->
+    <linearGradient id="cR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4920B"/>
+      <stop offset="100%" stop-color="#A66B12"/>
     </linearGradient>
 
-    <!-- Inner glow -->
-    <radialGradient id="innerGlow" cx="35%" cy="30%" r="60%">
-      <stop offset="0%" style="stop-color:#FFCC80;stop-opacity:0.5" />
-      <stop offset="100%" style="stop-color:#E65100;stop-opacity:0" />
-    </radialGradient>
+    <!-- Top faces: golden caramel highlight -->
+    <linearGradient id="cT" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0C050"/>
+      <stop offset="40%" stop-color="#E8A832"/>
+      <stop offset="100%" stop-color="#D4920B"/>
+    </linearGradient>
 
-    <!-- Drop shadow -->
-    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#BF360C" flood-opacity="0.35"/>
-    </filter>
-
-    <!-- Glass blur for depth -->
-    <filter id="glassBlur">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5"/>
-    </filter>
-
-    <!-- Clip for the main shield shape -->
-    <clipPath id="shieldClip">
-      <path d="M256 28 L462 120 C462 120 472 300 256 484 C40 300 50 120 50 120 Z"/>
-    </clipPath>
+    <!-- Glass overlay -->
+    <linearGradient id="glass" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#FFF" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.05"/>
+    </linearGradient>
   </defs>
 
-  <!-- Main shield shape with caramel gradient -->
-  <g filter="url(#shadow)">
-    <!-- Base shape -->
-    <path d="M256 28 L462 120 C462 120 472 300 256 484 C40 300 50 120 50 120 Z"
-          fill="url(#caramelGlass)"
-          stroke="none"/>
+  <!--
+    Shape inspired by Laravel's isometric gem.
+    3 stacked isometric cubes arranged in an "L" / angular pattern,
+    each cube made of caramel chocolate squares with mold lines.
+  -->
 
-    <!-- Inner glow layer -->
-    <path d="M256 28 L462 120 C462 120 472 300 256 484 C40 300 50 120 50 120 Z"
-          fill="url(#innerGlow)"
-          stroke="none"/>
+  <!-- ==================== -->
+  <!-- CUBE 1: Top-left     -->
+  <!-- ==================== -->
+  <!-- Top face -->
+  <path d="M10 2 L20 7.8 L10 13.6 L0 7.8Z" fill="url(#cT)"/>
+  <path d="M10 2 L20 7.8 L10 13.6 L0 7.8Z" fill="url(#glass)"/>
+  <!-- Chocolate mold lines -->
+  <line x1="5" y1="4.9" x2="15" y2="10.7" stroke="#C8982A" stroke-width="0.25" opacity="0.6"/>
+  <line x1="10" y1="2" x2="10" y2="13.6" stroke="#C8982A" stroke-width="0.25" opacity="0.4"/>
 
-    <!-- Glass shine overlay -->
-    <path d="M256 28 L462 120 C462 120 465 200 400 280 C320 180 180 140 80 150 C55 125 50 120 50 120 Z"
-          fill="url(#glassShine)"
-          stroke="none"/>
-  </g>
+  <!-- Left face -->
+  <path d="M0 7.8 L10 13.6 L10 25.2 L0 19.4Z" fill="url(#cL)"/>
+  <line x1="0" y1="13.6" x2="10" y2="19.4" stroke="#6B3410" stroke-width="0.25" opacity="0.4"/>
 
-  <!-- The "C" letterform — flowing caramel style -->
-  <g transform="translate(256, 256)">
-    <!-- Main C stroke — thick, smooth, flowing -->
-    <path d="M 60 -120
-             C 60 -120, -10 -145, -75 -100
-             C -130 -60, -145 -10, -145 25
-             C -145 70, -120 120, -60 140
-             C -10 155, 50 140, 75 120"
-          fill="none"
-          stroke="#FFFFFF"
-          stroke-width="42"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          opacity="0.95"/>
+  <!-- Right face -->
+  <path d="M20 7.8 L10 13.6 L10 25.2 L20 19.4Z" fill="url(#cR)"/>
+  <line x1="20" y1="13.6" x2="10" y2="19.4" stroke="#8B5A1A" stroke-width="0.25" opacity="0.4"/>
 
-    <!-- Caramel drip accent on the C tail -->
-    <path d="M 75 120
-             C 85 130, 90 148, 82 162
-             C 76 174, 65 176, 60 168
-             C 55 158, 62 145, 75 120"
-          fill="#FFFFFF"
-          opacity="0.9"/>
+  <!-- ==================== -->
+  <!-- CUBE 2: Middle       -->
+  <!-- ==================== -->
+  <!-- Top face -->
+  <path d="M10 13.6 L20 19.4 L10 25.2 L0 19.4Z" fill="url(#cT)"/>
+  <path d="M10 13.6 L20 19.4 L10 25.2 L0 19.4Z" fill="url(#glass)"/>
+  <line x1="5" y1="16.5" x2="15" y2="22.3" stroke="#C8982A" stroke-width="0.25" opacity="0.6"/>
+  <line x1="10" y1="13.6" x2="10" y2="25.2" stroke="#C8982A" stroke-width="0.25" opacity="0.4"/>
 
-    <!-- Small highlight dot — glass reflection -->
-    <circle cx="-95" cy="-60" r="12" fill="#FFFFFF" opacity="0.5"/>
+  <!-- Left face -->
+  <path d="M0 19.4 L10 25.2 L10 36.8 L0 31Z" fill="url(#cL)"/>
+  <line x1="0" y1="25.2" x2="10" y2="31" stroke="#6B3410" stroke-width="0.25" opacity="0.4"/>
 
-    <!-- Secondary thin accent stroke -->
-    <path d="M 50 -105
-             C 50 -105, -5 -125, -55 -85
-             C -100 -50, -115 -5, -115 25
-             C -115 60, -95 100, -45 118"
-          fill="none"
-          stroke="#FFFFFF"
-          stroke-width="3"
-          stroke-linecap="round"
-          opacity="0.3"/>
-  </g>
+  <!-- Right face -->
+  <path d="M20 19.4 L10 25.2 L10 36.8 L20 31Z" fill="url(#cR)"/>
+  <line x1="20" y1="25.2" x2="10" y2="31" stroke="#8B5A1A" stroke-width="0.25" opacity="0.4"/>
 
-  <!-- Subtle bottom reflection line -->
-  <path d="M160 420 C200 440 310 440 350 420"
-        fill="none"
-        stroke="#FFFFFF"
-        stroke-width="2"
-        opacity="0.15"
-        stroke-linecap="round"/>
+  <!-- ==================== -->
+  <!-- CUBE 3: Bottom-left  -->
+  <!-- ==================== -->
+  <!-- Top face -->
+  <path d="M10 25.2 L20 31 L10 36.8 L0 31Z" fill="url(#cT)"/>
+  <path d="M10 25.2 L20 31 L10 36.8 L0 31Z" fill="url(#glass)"/>
+  <line x1="5" y1="28.1" x2="15" y2="33.9" stroke="#C8982A" stroke-width="0.25" opacity="0.6"/>
+  <line x1="10" y1="25.2" x2="10" y2="36.8" stroke="#C8982A" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- Left face -->
+  <path d="M0 31 L10 36.8 L10 48.4 L0 42.6Z" fill="url(#cL)"/>
+  <line x1="0" y1="36.8" x2="10" y2="42.6" stroke="#6B3410" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- Right face -->
+  <path d="M20 31 L10 36.8 L10 48.4 L20 42.6Z" fill="url(#cR)"/>
+  <line x1="20" y1="36.8" x2="10" y2="42.6" stroke="#8B5A1A" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- ==================== -->
+  <!-- CUBE 4: Bottom-right -->
+  <!-- (extends right from cube 3, forming the L shape) -->
+  <!-- ==================== -->
+  <!-- Top face -->
+  <path d="M20 31 L30 36.8 L20 42.6 L10 36.8Z" fill="url(#cT)"/>
+  <path d="M20 31 L30 36.8 L20 42.6 L10 36.8Z" fill="url(#glass)"/>
+  <line x1="15" y1="33.9" x2="25" y2="39.7" stroke="#C8982A" stroke-width="0.25" opacity="0.6"/>
+  <line x1="20" y1="31" x2="20" y2="42.6" stroke="#C8982A" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- Left face -->
+  <path d="M10 36.8 L20 42.6 L20 51 L10 48.4Z" fill="url(#cL)"/>
+
+  <!-- Right face -->
+  <path d="M30 36.8 L20 42.6 L20 51 L30 48.4Z" fill="url(#cR)"/>
+
+  <!-- ==================== -->
+  <!-- CUBE 5: Far right    -->
+  <!-- ==================== -->
+  <!-- Top face -->
+  <path d="M30 36.8 L40 42.6 L30 48.4 L20 42.6Z" fill="url(#cT)"/>
+  <path d="M30 36.8 L40 42.6 L30 48.4 L20 42.6Z" fill="url(#glass)"/>
+  <line x1="25" y1="39.7" x2="35" y2="45.5" stroke="#C8982A" stroke-width="0.25" opacity="0.6"/>
+  <line x1="30" y1="36.8" x2="30" y2="48.4" stroke="#C8982A" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- Left face -->
+  <path d="M20 42.6 L30 48.4 L30 51 L20 51Z" fill="url(#cL)"/>
+
+  <!-- Right face -->
+  <path d="M40 42.6 L30 48.4 L30 51 L40 51Z" fill="url(#cR)"/>
+
+  <!-- ==================== -->
+  <!-- CUBE 6: Top-right    -->
+  <!-- (the upper arm, offset right from cube 1) -->
+  <!-- ==================== -->
+  <!-- Top face -->
+  <path d="M30 8 L40 13.8 L30 19.6 L20 13.8Z" fill="url(#cT)"/>
+  <path d="M30 8 L40 13.8 L30 19.6 L20 13.8Z" fill="url(#glass)"/>
+  <line x1="25" y1="10.9" x2="35" y2="16.7" stroke="#C8982A" stroke-width="0.25" opacity="0.6"/>
+  <line x1="30" y1="8" x2="30" y2="19.6" stroke="#C8982A" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- Left face -->
+  <path d="M20 13.8 L30 19.6 L30 31.2 L20 25.4Z" fill="url(#cL)"/>
+  <line x1="20" y1="19.6" x2="30" y2="25.4" stroke="#6B3410" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- Right face -->
+  <path d="M40 13.8 L30 19.6 L30 31.2 L40 25.4Z" fill="url(#cR)"/>
+  <line x1="40" y1="19.6" x2="30" y2="25.4" stroke="#8B5A1A" stroke-width="0.25" opacity="0.4"/>
+
+  <!-- ==================== -->
+  <!-- Connecting piece between cube 6 bottom and cube 4 top -->
+  <!-- A flat "bridge" piece -->
+  <!-- ==================== -->
+  <path d="M20 25.4 L30 31.2 L20 37 L10 31.2Z" fill="url(#cT)" opacity="0.9"/>
+  <path d="M20 25.4 L30 31.2 L20 37 L10 31.2Z" fill="url(#glass)"/>
+
 </svg>
