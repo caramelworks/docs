@@ -1,38 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <defs>
-    <linearGradient id="cL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#B8691A"/>
-      <stop offset="100%" stop-color="#8B4513"/>
-    </linearGradient>
-    <linearGradient id="cR" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#D4920B"/>
-      <stop offset="100%" stop-color="#A66B12"/>
-    </linearGradient>
-    <linearGradient id="cT" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F0C050"/>
-      <stop offset="100%" stop-color="#D4920B"/>
-    </linearGradient>
-  </defs>
-  <!-- Simplified 3-cube L-shape -->
-  <!-- Vertical stack -->
-  <path d="M8 2 L14 5.5 L8 9 L2 5.5Z" fill="url(#cT)"/>
-  <path d="M2 5.5 L8 9 L8 16 L2 12.5Z" fill="url(#cL)"/>
-  <path d="M14 5.5 L8 9 L8 16 L14 12.5Z" fill="url(#cR)"/>
-
-  <path d="M8 9 L14 12.5 L8 16 L2 12.5Z" fill="url(#cT)"/>
-  <path d="M2 12.5 L8 16 L8 23 L2 19.5Z" fill="url(#cL)"/>
-  <path d="M14 12.5 L8 16 L8 23 L14 19.5Z" fill="url(#cR)"/>
-
-  <!-- Horizontal extension -->
-  <path d="M14 19.5 L20 23 L14 26.5 L8 23Z" fill="url(#cT)"/>
-  <path d="M8 23 L14 26.5 L14 30 L8 28Z" fill="url(#cL)"/>
-  <path d="M20 23 L14 26.5 L14 30 L20 28Z" fill="url(#cR)"/>
-
-  <path d="M20 23 L26 26.5 L20 30 L14 26.5Z" fill="url(#cT)"/>
-  <path d="M26 26.5 L20 30 L20 32 L26 30Z" fill="url(#cR)"/>
-
-  <!-- Upper right cube -->
-  <path d="M20 5 L26 8.5 L20 12 L14 8.5Z" fill="url(#cT)"/>
-  <path d="M14 8.5 L20 12 L20 19.5 L14 16Z" fill="url(#cL)"/>
-  <path d="M26 8.5 L20 12 L20 19.5 L26 16Z" fill="url(#cR)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 0 210 250" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Caramel framework favicon</title>
+  <g fill="none" stroke="#D97732" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 58 100 12 180 58 180 82 135 108 135 84 100 64 65 84 65 152 100 172 145 146 180 166 180 190 110 230 20 178Z"/>
+    <path d="M20 58 65 84 M135 84 180 58 M20 178 65 152 135 192 180 166 M135 192V216"/>
+  </g>
 </svg>
