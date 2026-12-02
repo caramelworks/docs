@@ -1,0 +1,148 @@
+site_name: Caramel Framework
+site_description: A Laravel-like C++ web framework
+site_url: https://khalil.github.io/caramel-lab/
+repo_url: https://github.com/khalil/caramel-lab
+repo_name: caramel-lab
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+  - tables
+
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Configuration: getting-started/configuration.md
+    - Directory Structure: getting-started/structure.md
+    - Deployment: getting-started/deployment.md
+  - Core Concepts:
+    - Request Lifecycle: core/lifecycle.md
+    - Service Container: core/container.md
+    - Service Providers: core/providers.md
+    - Facades: core/facades.md
+    - Routing: core/routing.md
+    - Middleware: core/middleware.md
+    - Controllers: core/controllers.md
+    - Requests: core/requests.md
+    - Responses: core/responses.md
+    - Views & Blade: core/views.md
+    - Blade Templates: core/blade.md
+    - URL Generation: core/urls.md
+    - Session: core/session.md
+    - Validation: core/validation.md
+    - Error Handling: core/errors.md
+    - Logging: core/logging.md
+  - Database:
+    - Getting Started: database/database.md
+    - Query Builder: database/queries.md
+    - Migrations: database/migrations.md
+    - Seeding: database/seeding.md
+    - Eloquent ORM: database/eloquent.md
+    - Relationships: database/eloquent-relationships.md
+    - Collections: database/eloquent-collections.md
+    - Mutators & Casts: database/eloquent-mutators.md
+    - API Resources: database/eloquent-resources.md
+    - Serialization: database/eloquent-serialization.md
+    - Factories: database/eloquent-factories.md
+    - Pagination: database/pagination.md
+  - Features:
+    - Authentication: features/authentication.md
+    - Authorization: features/authorization.md
+    - Encryption: features/encryption.md
+    - Hashing: features/hashing.md
+    - Password Reset: features/passwords.md
+    - Email Verification: features/verification.md
+    - CSRF Protection: features/csrf.md
+    - Artisan CLI: features/artisan.md
+    - Cache: features/cache.md
+    - Collections: features/collections.md
+    - Events: features/events.md
+    - Filesystem: features/filesystem.md
+    - Helpers: features/helpers.md
+    - HTTP Client: features/http-client.md
+    - Mail: features/mail.md
+    - Notifications: features/notifications.md
+    - Queues: features/queues.md
+    - Rate Limiting: features/rate-limiting.md
+    - Strings: features/strings.md
+    - Scheduling: features/scheduling.md
+    - Localization: features/localization.md
+    - Processes: features/processes.md
+    - Concurrency: features/concurrency.md
+    - Broadcasting: features/broadcasting.md
+    - Redis: features/redis.md
+  - Testing:
+    - Getting Started: testing/testing.md
+    - HTTP Tests: testing/http-tests.md
+    - Console Tests: testing/console-tests.md
+    - Database Testing: testing/database-testing.md
+    - Mocking: testing/mocking.md
+  - Packages:
+    - Package Development: packages/packages.md
+    - Sanctum: packages/sanctum.md
+    - Fortify: packages/fortify.md
+    - Passport: packages/passport.md
+    - Socialite: packages/socialite.md
+    - Scout: packages/scout.md
+    - Cashier: packages/cashier.md
+    - Horizon: packages/horizon.md
+    - Telescope: packages/telescope.md
+    - Pulse: packages/pulse.md
+    - Pennant: packages/pennant.md
+    - Octane: packages/octane.md
+    - Reverb: packages/reverb.md
+    - Folio: packages/folio.md
+    - Precognition: packages/precognition.md
+    - Prompts: packages/prompts.md
+    - Dusk: packages/dusk.md
+    - Pint: packages/pint.md
+    - Sail: packages/sail.md

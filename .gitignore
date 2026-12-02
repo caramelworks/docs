@@ -1,6 +1,8 @@
 build/
+site/
 cmake-build-*/
 CMakeCache.txt
 CMakeFiles/
 *.o
 *.a
+.progress-packages
