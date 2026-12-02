@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Caramel glass gradient -->
+    <linearGradient id="caramelGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD180;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#E65100;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#BF360C;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Glass highlight -->
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.6" />
+      <stop offset="40%" style="stop-color:#FFFFFF;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0" />
+    </linearGradient>
+
+    <!-- Inner glow -->
+    <radialGradient id="innerGlow" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" style="stop-color:#FFCC80;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#E65100;stop-opacity:0" />
+    </radialGradient>
+
+    <!-- Drop shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#BF360C" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- Glass blur for depth -->
+    <filter id="glassBlur">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5"/>
+    </filter>
+
+    <!-- Clip for the main shield shape -->
+    <clipPath id="shieldClip">
+      <path d="M256 28 L462 120 C462 120 472 300 256 484 C40 300 50 120 50 120 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main shield shape with caramel gradient -->
+  <g filter="url(#shadow)">
+    <!-- Base shape -->
+    <path d="M256 28 L462 120 C462 120 472 300 256 484 C40 300 50 120 50 120 Z"
+          fill="url(#caramelGlass)"
+          stroke="none"/>
+
+    <!-- Inner glow layer -->
+    <path d="M256 28 L462 120 C462 120 472 300 256 484 C40 300 50 120 50 120 Z"
+          fill="url(#innerGlow)"
+          stroke="none"/>
+
+    <!-- Glass shine overlay -->
+    <path d="M256 28 L462 120 C462 120 465 200 400 280 C320 180 180 140 80 150 C55 125 50 120 50 120 Z"
+          fill="url(#glassShine)"
+          stroke="none"/>
+  </g>
+
+  <!-- The "C" letterform — flowing caramel style -->
+  <g transform="translate(256, 256)">
+    <!-- Main C stroke — thick, smooth, flowing -->
+    <path d="M 60 -120
+             C 60 -120, -10 -145, -75 -100
+             C -130 -60, -145 -10, -145 25
+             C -145 70, -120 120, -60 140
+             C -10 155, 50 140, 75 120"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="42"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.95"/>
+
+    <!-- Caramel drip accent on the C tail -->
+    <path d="M 75 120
+             C 85 130, 90 148, 82 162
+             C 76 174, 65 176, 60 168
+             C 55 158, 62 145, 75 120"
+          fill="#FFFFFF"
+          opacity="0.9"/>
+
+    <!-- Small highlight dot — glass reflection -->
+    <circle cx="-95" cy="-60" r="12" fill="#FFFFFF" opacity="0.5"/>
+
+    <!-- Secondary thin accent stroke -->
+    <path d="M 50 -105
+             C 50 -105, -5 -125, -55 -85
+             C -100 -50, -115 -5, -115 25
+             C -115 60, -95 100, -45 118"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity="0.3"/>
+  </g>
+
+  <!-- Subtle bottom reflection line -->
+  <path d="M160 420 C200 440 310 440 350 420"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="2"
+        opacity="0.15"
+        stroke-linecap="round"/>
+</svg>
