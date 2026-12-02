@@ -481,7 +481,7 @@ You rarely need to edit this file by hand. The `CONFIGURE_DEPENDS` flag on `GLOB
     "description": "A Caramel web application",
     "version": "0.1.0",
     "require": {
-        "caramel-lab/sanctum": "^1.0"
+        "caramelworks/sanctum": "^1.0"
     }
 }
 ```

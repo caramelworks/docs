@@ -1,8 +1,8 @@
 site_name: Caramel Framework
 site_description: A Laravel-like C++ web framework
-site_url: https://khalil.github.io/caramel-lab/
-repo_url: https://github.com/khalil/caramel-lab
-repo_name: caramel-lab
+site_url: https://caramelworks.github.io/docs/
+repo_url: https://github.com/caramelworks/framework
+repo_name: caramelworks/framework
 docs_dir: docs
 site_dir: site
 
@@ -41,6 +41,8 @@ theme:
 
 extra_css:
   - assets/stylesheets/extra.css
+extra_javascript:
+  - assets/js/extra.js
 
 plugins:
   - search

@@ -65,7 +65,7 @@ caramel install octane
 
 The installer:
 
-1. Fetches the `caramel-lab/octane` package via CMake `FetchContent`.
+1. Fetches the `caramelworks/octane` package via CMake `FetchContent`.
 2. Publishes the default configuration to `config/octane.hpp` in your project.
 3. Registers `caramel::octane::OctaneServiceProvider` in `bootstrap/providers.cpp`.
 4. Adds an `octane:start` Artisan command.

@@ -65,7 +65,7 @@ The `caramel` CLI is the primary tool for creating projects, running migrations,
 Clone the framework repository and build the `caramel_cli` target:
 
 ```bash
-git clone https://github.com/caramel-lab/framework.git caramel-framework
+git clone https://github.com/caramelworks/framework.git caramel-framework
 cd caramel-framework
 
 # Configure (downloads FetchContent dependencies on first run)
@@ -129,8 +129,8 @@ Your application is now accessible at [http://localhost:8000](http://localhost:8
 Caramel uses `caramel.json` as its project manifest and `caramel install` as its package manager command. Under the hood this appends a `FetchContent_Declare` block to your `CMakeLists.txt` and re-runs CMake:
 
 ```bash
-caramel install caramel-lab/sanctum
-caramel install caramel-lab/scout
+caramel install caramelworks/sanctum
+caramel install caramelworks/scout
 ```
 
 ---

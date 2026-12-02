@@ -60,7 +60,7 @@ caramel install fortify
 
 This command:
 
-1. Adds `caramel-lab/fortify` to your `caramel.json` manifest.
+1. Adds `caramelworks/fortify` to your `caramel.json` manifest.
 2. Appends a `FetchContent_Declare` block to your `CMakeLists.txt`.
 3. Copies a default `config/fortify.hpp` configuration file into your project.
 4. Registers `caramel::fortify::FortifyServiceProvider` in `bootstrap/providers.cpp`.
