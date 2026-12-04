@@ -126,12 +126,19 @@ Your application is now accessible at [http://localhost:8000](http://localhost:8
 
 ### Installing Packages
 
-Caramel uses `caramel.json` as its project manifest and `caramel install` as its package manager command. Under the hood this appends a `FetchContent_Declare` block to your `CMakeLists.txt` and re-runs CMake:
+Caramel packages are added via CMake's `FetchContent`. Add the package to your `CMakeLists.txt`:
 
-```bash
-caramel install caramelworks/sanctum
-caramel install caramelworks/scout
+```cmake
+include(FetchContent)
+FetchContent_Declare(sanctum
+    GIT_REPOSITORY https://github.com/caramelworks/sanctum.git
+    GIT_TAG main
+)
+FetchContent_MakeAvailable(sanctum)
+target_link_libraries(${PROJECT_NAME} PRIVATE sanctum)
 ```
+
+Then re-run CMake to fetch and build the package:
 
 ---
 
@@ -165,7 +172,7 @@ my-app/
 │   └── logs/                # Application log files
 ├── tests/                   # Application test files
 ├── CMakeLists.txt           # Project build file
-└── caramel.json             # Project manifest
+└── .env                     # Environment variables
 ```
 
 For a detailed explanation of each directory and the conventions that govern it, see [Directory Structure](../getting-started/structure.md).

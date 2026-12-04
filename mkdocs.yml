@@ -137,6 +137,8 @@ nav:
     - Fortify: packages/fortify.md
     - Passport: packages/passport.md
     - Socialite: packages/socialite.md
+    - Breeze: packages/breeze.md
+    - Jetstream: packages/jetstream.md
     - Scout: packages/scout.md
     - Cashier: packages/cashier.md
     - Horizon: packages/horizon.md
