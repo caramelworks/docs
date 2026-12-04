@@ -31,23 +31,19 @@ Caramel requires the following on your build machine and production server:
 | Requirement | Minimum version |
 |---|---|
 | C++ compiler (GCC or Clang) | GCC 13 / Clang 17 (C++23 support required) |
-| CMake | 3.28 or higher |
+| CMake | 3.24 or higher |
 | OpenSSL | 3.0 or higher |
 | SQLite | 3.35 or higher (bundled if not found) |
-| MySQL client libs | 8.0+ (optional, for MySQL driver) |
-| libpq (PostgreSQL) | 15+ (optional, for PostgreSQL driver) |
-
 On Ubuntu 24.04 or Debian 13 you can satisfy all requirements with:
 
 ```bash
 sudo apt update
 sudo apt install -y \
     build-essential cmake ninja-build \
-    libssl-dev libsqlite3-dev \
-    libmysqlclient-dev libpq-dev
+    libssl-dev libsqlite3-dev
 ```
 
-> **C++ Note:** The production server only needs to run the compiled binary and its shared-library dependencies (OpenSSL, libsqlite3, optionally libmysqlclient/libpq). CMake and a C++ compiler are only required on the build machine — not on the server itself if you ship a pre-built binary.
+> **C++ Note:** MySQL and PostgreSQL drivers use the native wire protocol over TCP and do not require client libraries. The production server only needs to run the compiled binary and its shared-library dependencies (OpenSSL, libsqlite3). CMake and a C++ compiler are only required on the build machine — not on the server itself if you ship a pre-built binary.
 
 ---
 

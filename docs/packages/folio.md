@@ -25,12 +25,12 @@ Folio scans a directory tree at application boot and derives a URI pattern from 
 
 | File path (relative to pages/) | Derived URI |
 |--------------------------------|-------------|
-| `index.blade.cpp` | `/` |
-| `about.blade.cpp` | `/about` |
-| `users/index.blade.cpp` | `/users` |
-| `users/[id].blade.cpp` | `/users/{id}` |
-| `users/[User].blade.cpp` | `/users/{user}` (model binding) |
-| `users/[...slug].blade.cpp` | `/users/{slug}*` (wildcard) |
+| `index.blade.html` | `/` |
+| `about.blade.html` | `/about` |
+| `users/index.blade.html` | `/users` |
+| `users/[id].blade.html` | `/users/{id}` |
+| `users/[User].blade.html` | `/users/{user}` (model binding) |
+| `users/[...slug].blade.html` | `/users/{slug}*` (wildcard) |
 
 **Naming rules:**
 - `index.*` files collapse to the directory URI.
@@ -38,7 +38,7 @@ Folio scans a directory tree at application boot and derives a URI pattern from 
 - A bracket segment starting with an uppercase letter (e.g., `[User]`) triggers model binding.
 - A bracket segment prefixed with `...` (e.g., `[...slug]`) is a wildcard that captures all remaining path segments.
 
-**Recognized file extensions** (in priority order): `.blade.php`, `.blade.cpp`, `.html`, `.htm`, `.php`.
+**Recognized file extensions** (in priority order): `.blade.php`, `.blade.html`, `.html`, `.htm`, `.php`.
 
 ---
 
@@ -54,7 +54,7 @@ struct FolioConfig {
     std::string uri_prefix = "";                       // Optional URI prefix
     std::vector<std::string> middleware = {"web"};     // Applied to all pages
     std::vector<std::string> extensions = {
-        ".blade.php", ".blade.cpp", ".html", ".htm"
+        ".blade.php", ".blade.html", ".html", ".htm"
     };
 };
 
@@ -97,8 +97,8 @@ using namespace caramel::folio;
 // All discovered routes will be prefixed with /admin
 PageRouter admin_router("resources/views/pages/admin", "/admin");
 auto admin_routes = admin_router.discover();
-// pages/admin/users/index.blade.cpp → /admin/users
-// pages/admin/users/[id].blade.cpp  → /admin/users/{id}
+// pages/admin/users/index.blade.html → /admin/users
+// pages/admin/users/[id].blade.html  → /admin/users/{id}
 ```
 
 ### PageRoute Structure
@@ -175,7 +175,7 @@ struct BoundParams {
 
 ## Model Binding
 
-When a filename segment is capitalized (`[User].blade.cpp`), Folio expects a registered resolver that converts the raw URL string to a model object.
+When a filename segment is capitalized (`[User].blade.html`), Folio expects a registered resolver that converts the raw URL string to a model object.
 
 ### Registering a Binding
 
@@ -315,23 +315,23 @@ public:
 
 ```
 resources/views/pages/
-  index.blade.cpp              → GET /
-  about.blade.cpp              → GET /about
-  contact.blade.cpp            → GET /contact
+  index.blade.html              → GET /
+  about.blade.html              → GET /about
+  contact.blade.html            → GET /contact
   users/
-    index.blade.cpp            → GET /users
-    create.blade.cpp           → GET /users/create
-    [id].blade.cpp             → GET /users/{id}       (string param)
-    [User].blade.cpp           → GET /users/{user}     (model binding)
+    index.blade.html            → GET /users
+    create.blade.html           → GET /users/create
+    [id].blade.html             → GET /users/{id}       (string param)
+    [User].blade.html           → GET /users/{user}     (model binding)
   posts/
-    index.blade.cpp            → GET /posts
-    [Post].blade.cpp           → GET /posts/{post}     (model binding)
-    [...slug].blade.cpp        → GET /posts/{slug}*    (wildcard)
+    index.blade.html            → GET /posts
+    [Post].blade.html           → GET /posts/{post}     (model binding)
+    [...slug].blade.html        → GET /posts/{slug}*    (wildcard)
   admin/
-    index.blade.cpp            → GET /admin
+    index.blade.html            → GET /admin
     users/
-      index.blade.cpp          → GET /admin/users
-      [id].blade.cpp           → GET /admin/users/{id}
+      index.blade.html          → GET /admin/users
+      [id].blade.html           → GET /admin/users/{id}
 ```
 
 ---

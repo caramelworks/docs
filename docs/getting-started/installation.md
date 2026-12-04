@@ -165,7 +165,7 @@ my-app/
 │   └── migrations/          # Schema migration files
 ├── public/                  # Publicly served static assets
 ├── resources/
-│   └── views/               # Blade templates (.blade.cpp)
+│   └── views/               # Blade templates (.blade.html)
 ├── routes/
 │   └── web.cpp              # Web route definitions
 ├── storage/

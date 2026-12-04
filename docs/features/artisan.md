@@ -29,28 +29,37 @@ All `make:*` commands generate a stub file in the appropriate `app/` subdirector
 
 | Command | Output path | Description |
 |---|---|---|
+| `make:channel` | `app/Broadcasting/<Name>.hpp` | Broadcast channel class |
+| `make:command` | `app/Console/Commands/<Name>.hpp` | Custom CLI command |
 | `make:controller` | `app/Http/Controllers/<Name>Controller.hpp` | HTTP controller class |
-| `make:model` | `app/Models/<Name>.hpp` | Eloquent-style ORM model |
-| `make:migration` | `database/migrations/<timestamp>_<name>.hpp` | Schema migration file |
-| `make:seeder` | `database/seeders/<Name>Seeder.hpp` | Database seeder class |
+| `make:event` | `app/Events/<Name>.hpp` | Event class |
+| `make:exception` | `app/Exceptions/<Name>.hpp` | Exception class |
 | `make:factory` | `database/factories/<Name>Factory.hpp` | Model factory |
+| `make:job` | `app/Jobs/<Name>.hpp` | Queued job class |
+| `make:listener` | `app/Listeners/<Name>.hpp` | Event listener class |
+| `make:mail` | `app/Mail/<Name>.hpp` | Mailable class |
 | `make:middleware` | `app/Http/Middleware/<Name>Middleware.hpp` | HTTP middleware callable |
-| `make:provider` | `app/Providers/<Name>ServiceProvider.hpp` | Service provider class |
+| `make:migration` | `database/migrations/<timestamp>_<name>.hpp` | Schema migration file |
+| `make:model` | `app/Models/<Name>.hpp` | Eloquent-style ORM model |
+| `make:notification` | `app/Notifications/<Name>.hpp` | Notification class |
 | `make:policy` | `app/Policies/<Name>Policy.hpp` | Authorization policy |
-| `make:command` | `app/Console/Commands/<Name>.hpp` | Custom Artisan command |
+| `make:provider` | `app/Providers/<Name>ServiceProvider.hpp` | Service provider class |
+| `make:request` | `app/Http/Requests/<Name>.hpp` | Form request class |
 | `make:resource` | `app/Http/Resources/<Name>Resource.hpp` | API resource transformer |
+| `make:rule` | `app/Rules/<Name>.hpp` | Validation rule class |
+| `make:seeder` | `database/seeders/<Name>Seeder.hpp` | Database seeder class |
+| `make:test` | `tests/<Name>Test.cpp` | Test file |
 
 ```bash
 ./caramel make:controller UserController
-./caramel make:model Post
+./caramel make:model Post -m        # -m also generates a migration
 ./caramel make:migration create_posts_table
-./caramel make:seeder PostSeeder
-./caramel make:factory PostFactory
-./caramel make:middleware AuthenticateMiddleware
-./caramel make:provider AppServiceProvider
-./caramel make:policy PostPolicy
-./caramel make:command SendDigestEmails
+./caramel make:event OrderShipped
+./caramel make:listener SendShipmentNotification
+./caramel make:mail WelcomeMail
+./caramel make:notification InvoicePaid
 ./caramel make:resource PostResource
+./caramel make:request StorePostRequest
 ```
 
 ### Database Commands
@@ -83,6 +92,12 @@ All `make:*` commands generate a stub file in the appropriate `app/` subdirector
 ```bash
 # Display all registered routes
 ./caramel route:list
+
+# Cache the route table for faster boot
+./caramel route:cache
+
+# Remove the route cache
+./caramel route:clear
 ```
 
 Output format:
@@ -107,11 +122,20 @@ Output format:
 ./caramel config:clear
 ```
 
-### Cache Commands
+### Cache & Optimization Commands
 
 ```bash
 # Flush the application cache
 ./caramel cache:clear
+
+# Clear compiled view files
+./caramel view:clear
+
+# Cache config and other framework resources
+./caramel optimize
+
+# Remove all optimization caches
+./caramel optimize:clear
 ```
 
 ### Queue Commands
@@ -132,6 +156,29 @@ Add this to your system crontab to run the scheduler every minute:
 
 ```cron
 * * * * * cd /path/to/app && ./caramel schedule:run >> /dev/null 2>&1
+```
+
+### Maintenance Mode
+
+```bash
+# Put the application into maintenance mode
+./caramel down --message "Upgrading..." --retry 60
+
+# Bring the application back online
+./caramel up
+```
+
+### Storage & Environment
+
+```bash
+# Create the public/storage symlink
+./caramel storage:link
+
+# Display the current application environment
+./caramel env
+
+# Display an inspiring quote
+./caramel inspire
 ```
 
 ### Key Generation

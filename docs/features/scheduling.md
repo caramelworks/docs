@@ -22,7 +22,7 @@ schedule.call([]{ std::cout << "Heartbeat\n"; })
         .description("heartbeat");
 
 // Shell command task
-schedule.command("php artisan emails:send")
+schedule.command("emails:send")
         .daily()
         .description("Send daily email digest");
 

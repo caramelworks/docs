@@ -457,7 +457,7 @@ Mustache templates that use `{{ }}` themselves:
 
 ---
 
-## PHP Blocks
+## Code Blocks
 
 Arbitrary C++ view-time logic can be executed via embedded expressions. Use
 `@php` for inline computations — though it is usually better to pass computed

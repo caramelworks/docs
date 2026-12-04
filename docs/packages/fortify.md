@@ -321,7 +321,7 @@ void web_routes(caramel::Application& app) {
 }
 ```
 
-Your Blade template at `resources/views/auth/login.blade.cpp` might look like:
+Your Blade template at `resources/views/auth/login.blade.html` might look like:
 
 ```
 <form method="POST" action="/login">

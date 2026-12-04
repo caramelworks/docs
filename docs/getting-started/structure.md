@@ -21,7 +21,6 @@
   - [Models in `app/`](#models-in-app)
 - [Key Files](#key-files)
   - [`CMakeLists.txt`](#cmakeliststxt)
-  - [`caramel.json`](#carameljson)
   - [`.env` and `.env.example`](#env-and-envexample)
   - [`.gitignore`](#gitignore)
   - [`bootstrap/app.cpp`](#bootstrapappcpp)
@@ -60,21 +59,20 @@ my-app/
 │   └── cache/               # Generated config cache (created at runtime)
 ├── config/                  # JSON configuration files
 ├── database/
+│   ├── factories/           # Model factories
 │   ├── migrations/          # Schema migration headers
-│   └── seeders/             # Database seeder classes (created on demand)
+│   └── seeders/             # Database seeder classes
 ├── public/                  # Publicly served static assets
+│   └── favicon.svg          # Default favicon
 ├── resources/
 │   └── views/               # Blade-style templates (.blade.html)
 ├── routes/
 │   └── web.cpp              # Web route definitions
 ├── storage/
-│   ├── framework/           # Internal framework runtime files
+│   ├── app/public/          # User-uploaded public files
 │   └── logs/                # Application log output
 ├── tests/                   # Application test files
 ├── CMakeLists.txt           # CMake build file
-├── caramel.json             # Project manifest
-├── .env                     # Local environment overrides (not committed)
-├── .env.example             # Env template committed to source control
 └── .gitignore
 ```
 
@@ -401,9 +399,9 @@ class PostPolicy {
 };
 ```
 
-### Models in `app/`
+### Models in `app/Models/`
 
-ORM models are placed directly in `app/` (not in a subdirectory), following the convention that a `Post` model lives at `app/Post.hpp`. Generate one with:
+ORM models live in `app/Models/`, following the convention that a `Post` model lives at `app/Models/Post.hpp`. Generate one with:
 
 ```bash
 caramel make:model Post
@@ -414,7 +412,7 @@ caramel make:model Post -m
 The generated model extends `caramel::db::Model<T>` using CRTP:
 
 ```cpp
-// app/Post.hpp
+// app/Models/Post.hpp
 #pragma once
 #include <caramel/database/model.hpp>
 #include <string>
@@ -469,31 +467,7 @@ endif()
 
 You rarely need to edit this file by hand. The `CONFIGURE_DEPENDS` flag on `GLOB_RECURSE` tells CMake to re-glob whenever a file is added or removed, so adding a new source file triggers an automatic reconfiguration on the next build.
 
-> **C++ Note:** Unlike a Laravel project where `composer.json` lists both metadata and dependencies, Caramel separates those concerns: `CMakeLists.txt` manages the build graph and compilation, while `caramel.json` (described below) manages project metadata and package dependencies. The two files are intentionally distinct.
-
-### `caramel.json`
-
-`caramel.json` is the project manifest. It records project metadata and the list of installed Caramel packages. The `caramel install` command reads and writes this file.
-
-```json
-{
-    "name": "my-app",
-    "description": "A Caramel web application",
-    "version": "0.1.0",
-    "require": {
-        "caramelworks/sanctum": "^1.0"
-    }
-}
-```
-
-| Field | Purpose |
-|---|---|
-| `name` | Project identifier used by the package registry |
-| `description` | Human-readable project description |
-| `version` | Current version of your application |
-| `require` | Map of package name to version constraint — populated by `caramel install` |
-
-> **C++ Note:** `caramel install` appends a `FetchContent_Declare` block to your `CMakeLists.txt` for each installed package and re-runs CMake. The package source is downloaded into the CMake build cache (`build/_deps/`) and is never checked into source control. This is analogous to Composer's `vendor/` directory, but it lives entirely inside the build tree.
+> **C++ Note:** Unlike a Laravel project where `composer.json` lists both metadata and dependencies, Caramel uses `CMakeLists.txt` for both the build graph and package dependencies via CMake's `FetchContent`. Adding a package is done by adding a `FetchContent_Declare` block — see [Installing Packages](installation.md#installing-packages).
 
 ### `.env` and `.env.example`
 

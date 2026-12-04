@@ -18,15 +18,22 @@ caramel serve
 ```cpp
 // routes/web.cpp
 #include <caramel/http.hpp>
+#include <caramel/view.hpp>
 
-void register_routes(caramel::Router& router) {
-    router.get("/", [](Request& req, Response& res) {
-        return res.view("welcome");
+void web_routes(caramel::Application &app) {
+    app.get("/", [](const caramel::Request &) {
+        caramel::view::Engine engine("resources/views");
+        auto html = engine.render("welcome", {
+            {"title", std::string("Caramel")},
+            {"version", std::string("0.1.0")},
+        });
+        return caramel::Response{html, 200, "text/html; charset=utf-8", {}};
     });
 
-    router.get("/hello/{name}", [](Request& req, Response& res) {
+    app.get("/hello/{name}", [](const caramel::Request &req) {
         auto name = req.param("name");
-        return res.json({{"message", "Hello, " + name + "!"}});
+        return caramel::Response::json(
+            R"({"message":"Hello, )" + name + R"(!"})", 200);
     });
 }
 ```
@@ -55,6 +62,6 @@ void register_routes(caramel::Router& router) {
 
 ## Requirements
 
-- C++23 compiler (GCC 13+, Clang 16+)
+- C++23 compiler (GCC 13+, Clang 17+)
 - CMake 3.24+
 - SQLite3, OpenSSL
